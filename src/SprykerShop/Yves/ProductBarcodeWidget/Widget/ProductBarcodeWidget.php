@@ -16,9 +16,9 @@ use Spryker\Yves\Kernel\Widget\AbstractWidget;
  */
 class ProductBarcodeWidget extends AbstractWidget
 {
-    public function __construct(ProductViewTransfer $productViewTransfer, ?string $barcodeGeneratorPlugin = null)
+    public function __construct(ProductViewTransfer|string $product, ?string $barcodeGeneratorPlugin = null)
     {
-        $this->addParameter('barcodeResponseTransfer', $this->getBarcodeResponseTransfer($productViewTransfer, $barcodeGeneratorPlugin));
+        $this->addParameter('barcodeResponseTransfer', $this->getBarcodeResponseTransfer($product, $barcodeGeneratorPlugin));
     }
 
     public static function getName(): string
@@ -31,9 +31,9 @@ class ProductBarcodeWidget extends AbstractWidget
         return '@ProductBarcodeWidget/views/barcode/barcode.twig';
     }
 
-    protected function getBarcodeResponseTransfer(ProductViewTransfer $productViewTransfer, ?string $barcodeGeneratorPlugin): BarcodeResponseTransfer
+    protected function getBarcodeResponseTransfer(ProductViewTransfer|string $product, ?string $barcodeGeneratorPlugin): BarcodeResponseTransfer
     {
-        $sku = $productViewTransfer->requireSku()->getSku();
+        $sku = $product instanceof ProductViewTransfer ? $product->requireSku()->getSku() : $product;
 
         return $this->getFactory()
             ->getProductBarcodeClient()

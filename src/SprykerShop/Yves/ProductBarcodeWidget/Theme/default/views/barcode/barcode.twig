@@ -5,6 +5,8 @@
     encoding: _widget.barcodeResponseTransfer.getEncoding
 } %}
 
+{% set imageClass = '' %}
+
 {% block body %}
-    <img src="{{ data.encoding }},{{ data.code }}" alt="">
+    <img src="{{ data.encoding }},{{ data.code }}"{% if imageClass %} class="{{ imageClass }}"{% endif %} alt="">
 {% endblock %}
